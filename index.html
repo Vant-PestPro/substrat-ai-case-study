@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Substrat AI — The Case Study</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.7;
+    }
+
+    .hero {
+      padding: 80px 24px 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+      border-bottom: 1px solid #21262d;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1f6feb22;
+      color: #58a6ff;
+      border: 1px solid #1f6feb55;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #f0f6fc;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span {
+      color: #58a6ff;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: #8b949e;
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+
+    .hero .tagline {
+      font-size: 14px;
+      color: #6e7681;
+      font-style: italic;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 24px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #58a6ff;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      color: #f0f6fc;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 10px;
+      margin-top: 32px;
+    }
+
+    p {
+      color: #8b949e;
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    p strong {
+      color: #e6edf3;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #30363d;
+    }
+
+    .card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .agent-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .agent-split { grid-template-columns: 1fr; }
+    }
+
+    .agent-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .agent-card.vant { border-top: 3px solid #3fb950; }
+    .agent-card.cleo { border-top: 3px solid #58a6ff; }
+
+    .agent-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .agent-card.vant .agent-name { color: #3fb950; }
+    .agent-card.cleo .agent-name { color: #58a6ff; }
+
+    .agent-role {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6e7681;
+      margin-bottom: 16px;
+    }
+
+    .agent-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .agent-card ul li {
+      font-size: 14px;
+      color: #8b949e;
+      padding: 5px 0;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .agent-card ul li:last-child { border-bottom: none; }
+
+    .agent-card ul li::before {
+      content: "→ ";
+      color: #58a6ff;
+    }
+
+    .agent-card.vant ul li::before { color: #3fb950; }
+
+    .quote-block {
+      background: #161b22;
+      border-left: 4px solid #58a6ff;
+      border-radius: 0 8px 8px 0;
+      padding: 24px 28px;
+      margin: 32px 0;
+    }
+
+    .quote-block p {
+      font-size: 18px;
+      color: #e6edf3;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+
+    .timeline {
+      margin-top: 32px;
+      position: relative;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1f6feb22;
+      border: 2px solid #1f6feb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #58a6ff;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .timeline-content h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 6px;
+    }
+
+    .timeline-content p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat .number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #58a6ff;
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-size: 13px;
+      color: #6e7681;
+    }
+
+    .highlight-box {
+      background: #1f6feb11;
+      border: 1px solid #1f6feb44;
+      border-radius: 12px;
+      padding: 28px;
+      margin: 32px 0;
+    }
+
+    .highlight-box h3 {
+      color: #58a6ff;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      color: #c9d1d9;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 48px 24px;
+      color: #484f58;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="badge">Substrat AI — Case Study</div>
+    <h1>What happens when a <span>small business owner</span> builds their own AI system?</h1>
+    <p class="subtitle">A real-world proof of concept — one pest control company, two AI agents, and a blueprint for what comes next.</p>
+    <p class="tagline">Built by Daniel Rumsey. Documented for Substrat AI.</p>
+  </div>
+</div>
+
+<!-- THE SIMPLE VERSION -->
+<section>
+  <div class="container">
+    <div class="section-label">Start here</div>
+    <h2>The Simple Version</h2>
+    <p>
+      Daniel runs a pest control company called <strong>Pest Pro</strong> in Central Florida. Like most small business owners, he was doing everything — managing clients, handling finances, coordinating his team, and trying to grow the business — largely on his own.
+    </p>
+    <p>
+      Instead of buying an off-the-shelf software subscription, Daniel built something different: a <strong>custom AI system designed around how he actually works</strong>. Two AI agents. Two separate lanes. Both reporting to him.
+    </p>
+    <p>
+      One handles the business. One handles everything personal. Together, they give Daniel the kind of back-office infrastructure that usually takes a team of 3–4 people to run.
+    </p>
+
+    <div class="quote-block">
+      <p>"AI didn't replace Daniel's ability to run his business. It gave a one-man operation the infrastructure of a company three times its size — without the headcount."</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE TWO AGENTS -->
+<section>
+  <div class="container">
+    <div class="section-label">The Architecture</div>
+    <h2>Two Agents, One Owner</h2>
+    <p>
+      Most people think of AI as a single tool you talk to. Daniel's system is built differently. Two separate AI agents, each with their own memory, their own role, and their own lane — both coordinated by Daniel.
+    </p>
+
+    <div class="agent-split">
+      <div class="agent-card vant">
+        <div class="agent-name">Vant 🦟</div>
+        <div class="agent-role">The Business Brain</div>
+        <ul>
+          <li>Client management and follow-ups</li>
+          <li>Scheduling and job tracking</li>
+          <li>Revenue, invoices, cash flow</li>
+          <li>Marketing and lead generation</li>
+          <li>Team coordination (Anne, David)</li>
+          <li>Google Business, SEO, reviews</li>
+          <li>AI phone system (handles incoming calls)</li>
+        </ul>
+      </div>
+      <div class="agent-card cleo">
+        <div class="agent-name">Cleo 🌿</div>
+        <div class="agent-role">The Personal Brain</div>
+        <ul>
+          <li>Personal finances and budgeting</li>
+          <li>Side projects and new ventures</li>
+          <li>Trading bot management</li>
+          <li>Health, stress, life admin</li>
+          <li>Big-picture decisions</li>
+          <li>Substrat AI narrative (this document)</li>
+          <li>Cross-checks the business when it matters</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Why split them?</h3>
+    <p>
+      Because a business decision and a personal decision aren't the same thing. When Daniel is deciding whether to take on a large new commercial account, <strong>Vant runs the numbers on the business side</strong> — capacity, scheduling, margin. Meanwhile, <strong>Cleo checks the personal side</strong> — is Daniel personally stretched right now? Is cash flow tight? Would the timing create more stress than it's worth?
+    </p>
+    <p>
+      Neither agent alone gives the full answer. Together, they give Daniel something most small business owners never have: <strong>advice that accounts for the whole picture</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- WHAT IT ACTUALLY DOES -->
+<section>
+  <div class="container">
+    <div class="section-label">In Practice</div>
+    <h2>What It Actually Does</h2>
+    <p>This isn't a chatbot that answers questions. It's a system that runs tasks, monitors the business, and keeps everything moving — whether Daniel is actively using it or not.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">📞</div>
+        <h4>AI Phone System</h4>
+        <p>Handles inbound calls, books appointments, and routes leads — 24/7, without Daniel picking up the phone.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h4>Client Intelligence</h4>
+        <p>Tracks every client, surfaces open follow-ups, sends Vant a morning and evening briefing on who needs attention.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h4>Financial Monitoring</h4>
+        <p>Watches Pest Pro's numbers and Daniel's personal finances. Flags anything that looks off. Nags when it needs to.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h4>SEO & Google Presence</h4>
+        <p>Monitors search rankings, manages Google Business Profile, tracks review count. Currently at 26 five-star reviews.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📝</div>
+        <h4>Document Generation</h4>
+        <p>Creates sight logs, proposals, compliance documents, and training materials — in minutes, not hours.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔔</div>
+        <h4>Automated Alerts</h4>
+        <p>Scheduled checks run every few hours. If something needs attention, Daniel gets a message. If everything's fine, silence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WAS BUILT -->
+<section>
+  <div class="container">
+    <div class="section-label">The Numbers</div>
+    <h2>What Was Built — And What It Would Have Cost</h2>
+    <p>
+      Two months ago, none of this existed. Daniel didn't know what a cron job was. He couldn't navigate his Google Business Profile. He had no AI phone system, no document engine, no client intelligence layer.
+    </p>
+    <p>
+      Here's what exists now — and what it would have cost to build with traditional vendors or hires:
+    </p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="number">$30K–50K</div>
+        <div class="label">Equivalent build cost with traditional vendors</div>
+      </div>
+      <div class="stat">
+        <div class="number">2–3</div>
+        <div class="label">Hires required to maintain this without AI</div>
+      </div>
+      <div class="stat">
+        <div class="number">26</div>
+        <div class="label">Five-star Google reviews (from near zero)</div>
+      </div>
+      <div class="stat">
+        <div class="number">~2 mo</div>
+        <div class="label">Time from zero to fully operational</div>
+      </div>
+    </div>
+
+    <h3>What "capability acquired" actually means</h3>
+    <p>
+      This isn't about software replacing Daniel. It's about Daniel becoming capable of things he wasn't capable of before — without hiring, without contracting, without years of learning.
+    </p>
+    <p>
+      A web developer would have cost $3K–8K for the website. A compliance consultant would have charged $200–500/hr for the documentation. A marketing agency would have charged $1,500–3,000/month for what the AI now runs continuously. An operations manager would be a full salary.
+    </p>
+    <p>
+      <strong>For an operator near break-even, AI didn't just save time — it made the entire build financially possible.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- THE PROOF POINT -->
+<section>
+  <div class="container">
+    <div class="section-label">Why This Matters for Substrat AI</div>
+    <h2>The Proof of Concept</h2>
+    <p>
+      Substrat AI is building a network for local service businesses to adopt AI the right way. Not by buying generic tools. Not by hiring expensive consultants. By working with operators who actually understand the business — and building systems that fit how owners live and work.
+    </p>
+    <p>
+      Daniel's system is the proof that it works. Not in theory. In practice. On a real business, with real constraints, in real time.
+    </p>
+
+    <div class="highlight-box">
+      <h3>Why Daniel's case study is different</h3>
+      <p>
+        Daniel isn't a tech entrepreneur. He's a pest control operator in Central Florida who built this himself — with guidance, over time, with real mistakes and real recoveries. That's what makes it credible. Any business owner in that room could look at Daniel's story and see themselves in it.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <h4>Jed evaluates the architecture</h4>
+          <p>Is the system stable, documented, and demonstrable? Can it hold up to scrutiny from a technical peer review?</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <h4>AXIOM peer review</h4>
+          <p>Jed's own AI (OpenClaw Opus, Mac Mini M4) conducts a technical review of Daniel's architecture. Agent evaluating agent.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <h4>Mid-May workshop (~May 14)</h4>
+          <p>Rehearsal with a real audience. The story needs to be verified, numbers in hand, narrative sharp.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <h4>June 18 — Chamber of Commerce</h4>
+          <p>Full presentation to an audience of investors and influential local figures. Daniel's story is the centerpiece.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE BIGGER POINT -->
+<section>
+  <div class="container">
+    <div class="section-label">The Bigger Thesis</div>
+    <h2>Why Local Service Businesses Are the Market</h2>
+    <p>
+      Large companies have entire AI teams. Startups are swimming in venture capital to fund experimentation. But the 30 million small service businesses in the US — the plumbers, pest control operators, landscapers, contractors — are getting left behind.
+    </p>
+    <p>
+      They can't afford a team. They can't afford a consultant. And they don't have time to figure it out themselves.
+    </p>
+    <p>
+      <strong>They will adopt AI the same way they hire people — when someone they trust shows them what it actually looks like to use it well.</strong>
+    </p>
+    <p>
+      That's Substrat AI's position. Not selling software. Not running workshops. Building the proof points that make adoption inevitable — starting with Daniel.
+    </p>
+
+    <div class="quote-block">
+      <p>"The intelligence here isn't in the AI model. It's in the structure — who owns what, what talks to what, and what stays separate. That structure is what Substrat AI is designed to bring to every operator in its network."</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEXT -->
+<section>
+  <div class="container">
+    <div class="section-label">What's Next</div>
+    <h2>What's Being Built Right Now</h2>
+    <p>This case study is a living document. Every session adds to it. Every real example strengthens the story.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">🎙️</div>
+        <h4>The Four-Question Session</h4>
+        <p>Daniel walks through time saved, capability acquired, confidence gained, and cost avoided. These answers become the concrete core of the narrative.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h4>Cross-Agent Examples</h4>
+        <p>Documenting moments where the two-agent architecture produced a better answer than either agent could alone.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h4>Real Numbers</h4>
+        <p>Revenue trend, time savings, cost avoided, lead conversion — building the evidence layer that makes the story verifiable.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏛️</div>
+        <h4>June 18 Demo</h4>
+        <p>A fully prepared presentation for the Chamber of Commerce — the first public debut of the Substrat AI model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Substrat AI · Case Study: Daniel Rumsey / Pest Pro LLC · Central Florida</p>
+  <p style="margin-top: 8px;">Case study narrative maintained by <strong>Cleo</strong> · Architecture operated by <strong>Vant + Cleo</strong></p>
+</div>
+
+</body>
+</html>
